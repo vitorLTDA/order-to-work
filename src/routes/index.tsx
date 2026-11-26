@@ -1,23 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute } from '@tanstack/react-router';
+import { HomePage } from '@/components/storefront/home';
+import { demoQuery } from '@/services/demo';
+import { meta, PageError } from '@/components/shared/helpers';
+import hero from '@/assets/hero.asset.json';
+export const Route = createFileRoute('/')({
+  loader: ({ context }) => context.queryClient.ensureQueryData(demoQuery),
+  head: () => ({ meta: [...meta('Auré Joalheria', 'Joias autorais em ouro, feitas à mão para eternizar sua história.').meta, {property:'og:image',content:hero.url},{name:'twitter:image',content:hero.url}] }),
+  component: HomePage,
+  errorComponent: PageError,
+  notFoundComponent: PageError,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

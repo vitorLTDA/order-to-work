@@ -10,33 +10,284 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcessoRouteImport } from './routes/acesso'
+import { Route as CarrinhoRouteImport } from './routes/carrinho'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ColecoesRouteImport } from './routes/colecoes'
+import { Route as ContaRouteImport } from './routes/conta'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as PersonalizadaRouteImport } from './routes/personalizada'
+import { Route as ProducaoRouteImport } from './routes/producao'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as JoiasIndexRouteImport } from './routes/joias.index'
+import { Route as JoiasIdRouteImport } from './routes/joias.$id'
+import { Route as PainelIndexRouteImport } from './routes/painel.index'
+import { Route as PainelClientesRouteImport } from './routes/painel.clientes'
+import { Route as PainelConfiguracoesRouteImport } from './routes/painel.configuracoes'
+import { Route as PainelEquipeRouteImport } from './routes/painel.equipe'
+import { Route as PainelOrcamentosRouteImport } from './routes/painel.orcamentos'
+import { Route as PainelPedidosRouteImport } from './routes/painel.pedidos'
+import { Route as PainelPrecosRouteImport } from './routes/painel.precos'
+import { Route as PainelProdutosRouteImport } from './routes/painel.produtos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcessoRoute = AcessoRouteImport.update({
+  id: '/acesso',
+  path: '/acesso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarrinhoRoute = CarrinhoRouteImport.update({
+  id: '/carrinho',
+  path: '/carrinho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColecoesRoute = ColecoesRouteImport.update({
+  id: '/colecoes',
+  path: '/colecoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalizadaRoute = PersonalizadaRouteImport.update({
+  id: '/personalizada',
+  path: '/personalizada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProducaoRoute = ProducaoRouteImport.update({
+  id: '/producao',
+  path: '/producao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoiasIndexRoute = JoiasIndexRouteImport.update({
+  id: '/joias/',
+  path: '/joias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoiasIdRoute = JoiasIdRouteImport.update({
+  id: '/joias/$id',
+  path: '/joias/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelIndexRoute = PainelIndexRouteImport.update({
+  id: '/painel/',
+  path: '/painel/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelClientesRoute = PainelClientesRouteImport.update({
+  id: '/painel/clientes',
+  path: '/painel/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelConfiguracoesRoute = PainelConfiguracoesRouteImport.update({
+  id: '/painel/configuracoes',
+  path: '/painel/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelEquipeRoute = PainelEquipeRouteImport.update({
+  id: '/painel/equipe',
+  path: '/painel/equipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelOrcamentosRoute = PainelOrcamentosRouteImport.update({
+  id: '/painel/orcamentos',
+  path: '/painel/orcamentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelPedidosRoute = PainelPedidosRouteImport.update({
+  id: '/painel/pedidos',
+  path: '/painel/pedidos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelPrecosRoute = PainelPrecosRouteImport.update({
+  id: '/painel/precos',
+  path: '/painel/precos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelProdutosRoute = PainelProdutosRouteImport.update({
+  id: '/painel/produtos',
+  path: '/painel/produtos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acesso': typeof AcessoRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/checkout': typeof CheckoutRoute
+  '/colecoes': typeof ColecoesRoute
+  '/conta': typeof ContaRoute
+  '/contato': typeof ContatoRoute
+  '/personalizada': typeof PersonalizadaRoute
+  '/producao': typeof ProducaoRoute
+  '/sobre': typeof SobreRoute
+  '/joias/$id': typeof JoiasIdRoute
+  '/painel/clientes': typeof PainelClientesRoute
+  '/painel/configuracoes': typeof PainelConfiguracoesRoute
+  '/painel/equipe': typeof PainelEquipeRoute
+  '/painel/orcamentos': typeof PainelOrcamentosRoute
+  '/painel/pedidos': typeof PainelPedidosRoute
+  '/painel/precos': typeof PainelPrecosRoute
+  '/painel/produtos': typeof PainelProdutosRoute
+  '/joias/': typeof JoiasIndexRoute
+  '/painel/': typeof PainelIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acesso': typeof AcessoRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/checkout': typeof CheckoutRoute
+  '/colecoes': typeof ColecoesRoute
+  '/conta': typeof ContaRoute
+  '/contato': typeof ContatoRoute
+  '/personalizada': typeof PersonalizadaRoute
+  '/producao': typeof ProducaoRoute
+  '/sobre': typeof SobreRoute
+  '/joias/$id': typeof JoiasIdRoute
+  '/painel/clientes': typeof PainelClientesRoute
+  '/painel/configuracoes': typeof PainelConfiguracoesRoute
+  '/painel/equipe': typeof PainelEquipeRoute
+  '/painel/orcamentos': typeof PainelOrcamentosRoute
+  '/painel/pedidos': typeof PainelPedidosRoute
+  '/painel/precos': typeof PainelPrecosRoute
+  '/painel/produtos': typeof PainelProdutosRoute
+  '/joias': typeof JoiasIndexRoute
+  '/painel': typeof PainelIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acesso': typeof AcessoRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/checkout': typeof CheckoutRoute
+  '/colecoes': typeof ColecoesRoute
+  '/conta': typeof ContaRoute
+  '/contato': typeof ContatoRoute
+  '/personalizada': typeof PersonalizadaRoute
+  '/producao': typeof ProducaoRoute
+  '/sobre': typeof SobreRoute
+  '/joias/$id': typeof JoiasIdRoute
+  '/painel/clientes': typeof PainelClientesRoute
+  '/painel/configuracoes': typeof PainelConfiguracoesRoute
+  '/painel/equipe': typeof PainelEquipeRoute
+  '/painel/orcamentos': typeof PainelOrcamentosRoute
+  '/painel/pedidos': typeof PainelPedidosRoute
+  '/painel/precos': typeof PainelPrecosRoute
+  '/painel/produtos': typeof PainelProdutosRoute
+  '/joias/': typeof JoiasIndexRoute
+  '/painel/': typeof PainelIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/acesso'
+    | '/carrinho'
+    | '/checkout'
+    | '/colecoes'
+    | '/conta'
+    | '/contato'
+    | '/personalizada'
+    | '/producao'
+    | '/sobre'
+    | '/joias/$id'
+    | '/painel/clientes'
+    | '/painel/configuracoes'
+    | '/painel/equipe'
+    | '/painel/orcamentos'
+    | '/painel/pedidos'
+    | '/painel/precos'
+    | '/painel/produtos'
+    | '/joias/'
+    | '/painel/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/acesso'
+    | '/carrinho'
+    | '/checkout'
+    | '/colecoes'
+    | '/conta'
+    | '/contato'
+    | '/personalizada'
+    | '/producao'
+    | '/sobre'
+    | '/joias/$id'
+    | '/painel/clientes'
+    | '/painel/configuracoes'
+    | '/painel/equipe'
+    | '/painel/orcamentos'
+    | '/painel/pedidos'
+    | '/painel/precos'
+    | '/painel/produtos'
+    | '/joias'
+    | '/painel'
+  id:
+    | '__root__'
+    | '/'
+    | '/acesso'
+    | '/carrinho'
+    | '/checkout'
+    | '/colecoes'
+    | '/conta'
+    | '/contato'
+    | '/personalizada'
+    | '/producao'
+    | '/sobre'
+    | '/joias/$id'
+    | '/painel/clientes'
+    | '/painel/configuracoes'
+    | '/painel/equipe'
+    | '/painel/orcamentos'
+    | '/painel/pedidos'
+    | '/painel/precos'
+    | '/painel/produtos'
+    | '/joias/'
+    | '/painel/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcessoRoute: typeof AcessoRoute
+  CarrinhoRoute: typeof CarrinhoRoute
+  CheckoutRoute: typeof CheckoutRoute
+  ColecoesRoute: typeof ColecoesRoute
+  ContaRoute: typeof ContaRoute
+  ContatoRoute: typeof ContatoRoute
+  PersonalizadaRoute: typeof PersonalizadaRoute
+  ProducaoRoute: typeof ProducaoRoute
+  SobreRoute: typeof SobreRoute
+  JoiasIdRoute: typeof JoiasIdRoute
+  PainelClientesRoute: typeof PainelClientesRoute
+  PainelConfiguracoesRoute: typeof PainelConfiguracoesRoute
+  PainelEquipeRoute: typeof PainelEquipeRoute
+  PainelOrcamentosRoute: typeof PainelOrcamentosRoute
+  PainelPedidosRoute: typeof PainelPedidosRoute
+  PainelPrecosRoute: typeof PainelPrecosRoute
+  PainelProdutosRoute: typeof PainelProdutosRoute
+  JoiasIndexRoute: typeof JoiasIndexRoute
+  PainelIndexRoute: typeof PainelIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +299,163 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acesso': {
+      id: '/acesso'
+      path: '/acesso'
+      fullPath: '/acesso'
+      preLoaderRoute: typeof AcessoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrinho': {
+      id: '/carrinho'
+      path: '/carrinho'
+      fullPath: '/carrinho'
+      preLoaderRoute: typeof CarrinhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colecoes': {
+      id: '/colecoes'
+      path: '/colecoes'
+      fullPath: '/colecoes'
+      preLoaderRoute: typeof ColecoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personalizada': {
+      id: '/personalizada'
+      path: '/personalizada'
+      fullPath: '/personalizada'
+      preLoaderRoute: typeof PersonalizadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/producao': {
+      id: '/producao'
+      path: '/producao'
+      fullPath: '/producao'
+      preLoaderRoute: typeof ProducaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/joias/': {
+      id: '/joias/'
+      path: '/joias'
+      fullPath: '/joias/'
+      preLoaderRoute: typeof JoiasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/joias/$id': {
+      id: '/joias/$id'
+      path: '/joias/$id'
+      fullPath: '/joias/$id'
+      preLoaderRoute: typeof JoiasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/': {
+      id: '/painel/'
+      path: '/painel'
+      fullPath: '/painel/'
+      preLoaderRoute: typeof PainelIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/clientes': {
+      id: '/painel/clientes'
+      path: '/painel/clientes'
+      fullPath: '/painel/clientes'
+      preLoaderRoute: typeof PainelClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/configuracoes': {
+      id: '/painel/configuracoes'
+      path: '/painel/configuracoes'
+      fullPath: '/painel/configuracoes'
+      preLoaderRoute: typeof PainelConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/equipe': {
+      id: '/painel/equipe'
+      path: '/painel/equipe'
+      fullPath: '/painel/equipe'
+      preLoaderRoute: typeof PainelEquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/orcamentos': {
+      id: '/painel/orcamentos'
+      path: '/painel/orcamentos'
+      fullPath: '/painel/orcamentos'
+      preLoaderRoute: typeof PainelOrcamentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/pedidos': {
+      id: '/painel/pedidos'
+      path: '/painel/pedidos'
+      fullPath: '/painel/pedidos'
+      preLoaderRoute: typeof PainelPedidosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/precos': {
+      id: '/painel/precos'
+      path: '/painel/precos'
+      fullPath: '/painel/precos'
+      preLoaderRoute: typeof PainelPrecosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/painel/produtos': {
+      id: '/painel/produtos'
+      path: '/painel/produtos'
+      fullPath: '/painel/produtos'
+      preLoaderRoute: typeof PainelProdutosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcessoRoute: AcessoRoute,
+  CarrinhoRoute: CarrinhoRoute,
+  CheckoutRoute: CheckoutRoute,
+  ColecoesRoute: ColecoesRoute,
+  ContaRoute: ContaRoute,
+  ContatoRoute: ContatoRoute,
+  PersonalizadaRoute: PersonalizadaRoute,
+  ProducaoRoute: ProducaoRoute,
+  SobreRoute: SobreRoute,
+  JoiasIdRoute: JoiasIdRoute,
+  PainelClientesRoute: PainelClientesRoute,
+  PainelConfiguracoesRoute: PainelConfiguracoesRoute,
+  PainelEquipeRoute: PainelEquipeRoute,
+  PainelOrcamentosRoute: PainelOrcamentosRoute,
+  PainelPedidosRoute: PainelPedidosRoute,
+  PainelPrecosRoute: PainelPrecosRoute,
+  PainelProdutosRoute: PainelProdutosRoute,
+  JoiasIndexRoute: JoiasIndexRoute,
+  PainelIndexRoute: PainelIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
