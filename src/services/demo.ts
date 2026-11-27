@@ -6,7 +6,12 @@ const key = 'aure-demo-v1';
 export interface DemoService { read(): Promise<DemoState>; update(change: (draft: DemoState) => void): Promise<DemoState>; checkout(order: Omit<Order, 'id' | 'history'>): Promise<Order>; setOrderStatus(id:string,status:OrderStatus):Promise<void>; updateTask(id:string,patch:Partial<ProductionTask>):Promise<void> }
 function save() { if(typeof window !== 'undefined') { try { localStorage.setItem(key,JSON.stringify(state)); } catch { /* In-memory demo remains usable when storage is full. */ } } }
 const notify = (draft:DemoState,text:string)=>draft.notifications.unshift({id:crypto.randomUUID(),text,date:new Date().toISOString(),read:false});
-export function hydrateDemo() { try { const raw=localStorage.getItem(key); if(raw) { const parsed:unknown=JSON.parse(raw); if(typeof parsed==='object' && parsed!==null && 'products' in parsed && 'pricing' in parsed && 'orders' in parsed) state={...structuredClone(seed),...parsed}; } } catch { state=structuredClone(seed); } }
+function isDemoState(value: unknown): value is DemoState {
+  if (typeof value !== 'object' || value === null) return false;
+  const record = value as Record<string, unknown>;
+  return ['products','orders','cart','quotations','tasks','users','customers','rates','notifications'].every(k => Array.isArray(record[k])) && typeof record['pricing'] === 'object' && record['pricing'] !== null && typeof record['settings'] === 'object' && record['settings'] !== null;
+}
+export function hydrateDemo() { try { const raw=localStorage.getItem(key); if(raw) { const parsed:unknown=JSON.parse(raw); if(isDemoState(parsed)) state=parsed; } } catch { state=structuredClone(seed); } }
 export const apiBaseUrl = import.meta.env['VITE_API_URL'] ?? 'http://localhost:3000/api/v1';
 export const demoService:DemoService = {
   async read(){ return structuredClone(state); },

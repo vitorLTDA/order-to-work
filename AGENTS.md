@@ -33,3 +33,4 @@ use the editor.
 - Use TanStack Start file routes and Query-backed async mock services; this preserves the platform router while allowing future HTTP adapters.
 - Keep business entities, pricing, and persistent demo state in the domain service, separate from page rendering; confirmed orders snapshot prices and each item generates a production task.
 - Demo role checks are presentation-only, never security; the prototype has no backend or real payment/auth integration.
+- Restore browser-persisted demo state behind a shared hydration gate before rendering interfaces; SSR and client storage otherwise disagree on cart and demo account state.
