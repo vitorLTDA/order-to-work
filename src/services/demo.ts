@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 import { seed } from './seed';
-import type { DemoState, Order, OrderItem, OrderStatus, ProductionTask, Quotation, User } from './types';
+import type { DemoState, Order, OrderItem, OrderStatus, ProductionTask, Quotation } from './types';
 let state: DemoState = structuredClone(seed);
 const key = 'aure-demo-v1';
 export interface DemoService { read(): Promise<DemoState>; update(change: (draft: DemoState) => void): Promise<DemoState>; checkout(order: Omit<Order, 'id' | 'history'>): Promise<Order>; setOrderStatus(id:string,status:OrderStatus):Promise<void>; updateTask(id:string,patch:Partial<ProductionTask>):Promise<void> }
@@ -12,7 +12,6 @@ function isDemoState(value: unknown): value is DemoState {
   return ['products','orders','cart','quotations','tasks','users','customers','rates','notifications'].every(k => Array.isArray(record[k])) && typeof record['pricing'] === 'object' && record['pricing'] !== null && typeof record['settings'] === 'object' && record['settings'] !== null;
 }
 export function hydrateDemo() { try { const raw=localStorage.getItem(key); if(raw) { const parsed:unknown=JSON.parse(raw); if(isDemoState(parsed)) state=parsed; } } catch { state=structuredClone(seed); } }
-export const apiBaseUrl = import.meta.env['VITE_API_URL'] ?? 'http://localhost:3000/api/v1';
 export const demoService:DemoService = {
   async read(){ return structuredClone(state); },
   async update(change){ const next=structuredClone(state); change(next); state=next; save(); return structuredClone(state); },
@@ -23,4 +22,3 @@ export const demoService:DemoService = {
 export const demoQuery = queryOptions({queryKey:['demo'],queryFn:()=>demoService.read(),staleTime:Infinity});
 export async function addToCart(item:OrderItem) {return demoService.update(d=>{const existing=d.cart.find(x=>x.productId===item.productId&&JSON.stringify(x.variant)===JSON.stringify(item.variant)&&x.engraving===item.engraving);if(existing)existing.quantity+=item.quantity;else d.cart.push(item);});}
 export async function acceptQuotation(q:Quotation) {if(q.orderId)return;const item:OrderItem={id:crypto.randomUUID(),productId:'custom',name:'Joia personalizada · '+q.category,image:q.images[0]??seed.products[0]?.image??'',variant:{material:q.material,purity:q.purity,size:q.size,weight:q.weight},engraving:q.description,quantity:1,price:q.price};const order=await demoService.checkout({customer:q.customer,items:[item],total:q.price,status:'Recebido',payment:{method:'PIX',status:'Pendente',amount:q.price},date:new Date().toISOString(),due:q.due,delivery:'Retirada na loja'});await demoService.update(d=>{const quotation=d.quotations.find(x=>x.id===q.id);if(quotation){quotation.status='Aceito';quotation.orderId=order.id;}});}
-export async function signIn(user:User){return demoService.update(d=>{d.session=user;});}

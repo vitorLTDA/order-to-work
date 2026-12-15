@@ -1,11 +1,14 @@
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'sonner';
+import { logout } from '@/services/auth';
 import { demoQuery, demoService } from '@/services/demo';
 import type { DemoState } from '@/services/types';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import type { ReactNode } from 'react';
 export function useDemo(){const {data}=useSuspenseQuery(demoQuery);const qc=useQueryClient();const mutation=useMutation({mutationFn:(fn:(d:DemoState)=>void)=>demoService.update(fn),onSuccess:()=>qc.invalidateQueries({queryKey:['demo']}),onError:()=>toast.error('Não foi possível salvar. Tente novamente.')});return {data,update:mutation.mutateAsync,pending:mutation.isPending,refresh:()=>qc.invalidateQueries({queryKey:['demo']})};}
+export function useSignOut(){const {update}=useDemo();const navigate=useNavigate();return async()=>{await logout();await update(d=>{d.session=null;});void navigate({to:'/acesso'});};}
 export function Modal({title,open,onClose,children}:{title:string;open:boolean;onClose:()=>void;children:ReactNode}) {return <Dialog open={open} onOpenChange={v=>{if(!v)onClose();}}><DialogContent className="max-h-[90dvh] overflow-y-auto"><DialogTitle>{title}</DialogTitle><DialogDescription className="sr-only">{title}</DialogDescription>{children}</DialogContent></Dialog>;}
 export function Field({label,children}:{label:string;children:ReactNode}){return <label className="field"><span>{label}</span>{children}</label>;}
 export function Empty({title='Nenhum resultado encontrado',children}:{title?:string;children?:ReactNode}){return <div className="empty-state"><h3>{title}</h3>{children}</div>;}
